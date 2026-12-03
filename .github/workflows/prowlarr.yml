@@ -41,7 +41,7 @@ jobs:
       id-token: write
       packages: write
       security-events: write
-    uses: oliversalzburg/workflows/.github/workflows/publish-oci.yml@414c2237b5a22c0d3a384f65345d8d449cf0d2c0 # main
+    uses: oliversalzburg/workflows/.github/workflows/publish-oci.yml@ba5c78b4cd7299ea8e50c0294813842dbae2134f # main
     with:
       build-args: |
         PROWLARR_VERSION=${{ needs.versions.outputs.PROWLARR_VERSION }}
