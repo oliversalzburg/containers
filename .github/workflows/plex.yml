@@ -24,7 +24,7 @@ jobs:
       id-token: write
       packages: write
       security-events: write
-    uses: oliversalzburg/workflows/.github/workflows/publish-oci.yml@ba5c78b4cd7299ea8e50c0294813842dbae2134f # main
+    uses: oliversalzburg/workflows/.github/workflows/publish-oci.yml@5fd063185b96b15e70fb4220e153ae94f81dcddc # main
     with:
       context: contexts/plex
       dist-tag: latest
