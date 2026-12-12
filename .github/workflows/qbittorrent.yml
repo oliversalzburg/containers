@@ -41,7 +41,7 @@ jobs:
       id-token: write
       packages: write
       security-events: write
-    uses: oliversalzburg/workflows/.github/workflows/publish-oci.yml@546de87a95374d6481c74fb0eb77438b51dd141e # main
+    uses: oliversalzburg/workflows/.github/workflows/publish-oci.yml@b2194221362f60428ffde99186c52cee002c0ce6 # main
     with:
       build-args: |
         QBITTORRENT_VERSION=${{ needs.versions.outputs.QBITTORRENT_VERSION }}
