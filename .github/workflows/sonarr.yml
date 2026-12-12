@@ -41,7 +41,7 @@ jobs:
       id-token: write
       packages: write
       security-events: write
-    uses: oliversalzburg/workflows/.github/workflows/publish-oci.yml@ba5c78b4cd7299ea8e50c0294813842dbae2134f # main
+    uses: oliversalzburg/workflows/.github/workflows/publish-oci.yml@546de87a95374d6481c74fb0eb77438b51dd141e # main
     with:
       build-args: |
         SONARR_VERSION=${{ needs.versions.outputs.SONARR_VERSION }}
