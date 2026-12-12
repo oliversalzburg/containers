@@ -1,72 +1,109 @@
 all: lidarr nzbget prowlarr qbittorrent radarr sonarr whisparr2 whisparr3
 
-lidarr:
+lidarr : .build/lidarr
+.build/lidarr : contexts/lidarr/Dockerfile
 	cd contexts/lidarr; podman build \
 		--build-arg LIDARR_VERSION=3.1.0.4875 \
 		--tag lidarr \
 		.
+	mkdir --parents $(dir $@)
+	touch $@
 
-net-tools:
+net-tools : .build/net-tools
+.build/net-tools : contexts/net-tools/Dockerfile
 	cd contexts/net-tools; podman build \
 		--tag net-tools \
 		.
-run-net-tools: net-tools
+	mkdir --parents $(dir $@)
+	touch $@
+
+run-net-tools : net-tools
 	podman run --interactive --rm --tty --entrypoint bash \
 		net-tools
 
-nzbget:
+nzbget : .build/nzbget
+.build/nzbget : contexts/nzbget/Dockerfile
 	cd contexts/nzbget; podman build \
 		--build-arg NZBGET_VERSION=26.1 \
 		--tag nzbget \
 		.
-run-nzbget:
+	mkdir --parents $(dir $@)
+	touch $@
+run-nzbget : nzbget
 	podman run --interactive --rm --tty --entrypoint bash \
 		nzbget
-plex:
+
+plex : .build/plex
+.build/plex : contexts/plex/Dockerfile
 	cd contexts/plex; podman build \
 		--tag plex \
 		.
-run-plex:
+	mkdir --parents $(dir $@)
+	touch $@
+run-plex : plex
 	podman run --publish 32400:32400 --interactive --rm --tty --entrypoint bash \
 		plex
-prowlarr:
+
+prowlarr : .build/prowlarr
+.build/prowlarr : contexts/prowlarr/Dockerfile
 	cd contexts/prowlarr; podman build \
 		--build-arg PROWLARR_VERSION=2.3.5.5327 \
 		--tag prowlarr \
 		.
-qbittorrent:
+	mkdir --parents $(dir $@)
+	touch $@
+
+qbittorrent : .build/qbittorrent
+.build/qbittorrent : contexts/qbittorrent/Dockerfile
 	cd contexts/qbittorrent; podman build \
 		--build-arg QBITTORRENT_VERSION=5.2.3 \
 		--tag qbittorrent \
 		.
-run-qbittorrent:
+	mkdir --parents $(dir $@)
+	touch $@
+run-qbittorrent : qbittorrent
 	podman run --interactive --rm --tty --entrypoint bash --volume /tmp:/config \
 		qbittorrent
-radarr:
+
+radarr : .build/radarr
+.build/radarr : contexts/radarr/Dockerfile
 	cd contexts/radarr; podman build \
 		--build-arg RADARR_VERSION=6.1.1.10360 \
 		--tag radarr \
 		.
-sonarr:
+	mkdir --parents $(dir $@)
+	touch $@
+
+sonarr : .build/sonarr
+.build/sonarr : contexts/sonarr/Dockerfile
 	cd contexts/sonarr; podman build \
 		--build-arg SONARR_VERSION=4.0.17.2952 \
 		--tag sonarr \
 		.
+	mkdir --parents $(dir $@)
+	touch $@
 
-run-whisparr2:
-	podman run --interactive --rm --tty --entrypoint bash --volume /tmp:/config \
-		whisparr2
-whisparr2:
+whisparr2 : .build/whisparr2
+.build/whisparr2 : contexts/whisparr2/Dockerfile
 	cd contexts/whisparr2; podman build \
 		--build-arg WHISPARR_VERSION=2.2.0-develop.115 \
 		--tag whisparr2 \
 		.
-
-run-whisparr3:
+	mkdir --parents $(dir $@)
+	touch $@
+run-whisparr2 : whisparr2
 	podman run --interactive --rm --tty --entrypoint bash --volume /tmp:/config \
-		whisparr3
-whisparr3:
+		whisparr2
+
+
+whisparr3 : .build/whisparr3
+.build/whisparr3 : contexts/whisparr3/Dockerfile
 	cd contexts/whisparr3; podman build \
 		--build-arg WHISPARR_VERSION=3.3.7-release.979 \
 		--tag whisparr3 \
 		.
+	mkdir --parents $(dir $@)
+	touch $@
+run-whisparr3 : whisparr3
+	podman run --interactive --rm --tty --entrypoint bash --volume /tmp:/config \
+		whisparr3
