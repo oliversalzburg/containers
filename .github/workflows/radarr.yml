@@ -41,7 +41,7 @@ jobs:
       id-token: write
       packages: write
       security-events: write
-    uses: oliversalzburg/workflows/.github/workflows/publish-oci.yml@b2194221362f60428ffde99186c52cee002c0ce6 # main
+    uses: oliversalzburg/workflows/.github/workflows/publish-oci.yml@f7cc641cbb1c13adb4c1225fa91b927d1e5230eb # main
     with:
       build-args: |
         RADARR_VERSION=${{ needs.versions.outputs.RADARR_VERSION }}
