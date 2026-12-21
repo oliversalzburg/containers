@@ -17,7 +17,7 @@ concurrency:
 
 env:
   # renovate: datasource=github-releases depName=Prowlarr/Prowlarr versioning=loose
-  PROWLARR_VERSION: "3.1.0.5799"
+  PROWLARR_VERSION: "3.2.1.5871"
 
 jobs:
   versions:
