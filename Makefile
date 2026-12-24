@@ -1,7 +1,7 @@
 all: lidarr nzbget prowlarr qbittorrent radarr sonarr whisparr2 whisparr3
 
 lidarr : .build/lidarr
-.build/lidarr : contexts/lidarr/Dockerfile
+.build/lidarr : Makefile contexts/lidarr/Dockerfile
 	cd contexts/lidarr; podman build \
 		--build-arg LIDARR_VERSION=3.1.0.4875 \
 		--tag lidarr \
@@ -10,7 +10,7 @@ lidarr : .build/lidarr
 	touch $@
 
 net-tools : .build/net-tools
-.build/net-tools : contexts/net-tools/Dockerfile
+.build/net-tools : Makefile contexts/net-tools/Dockerfile
 	cd contexts/net-tools; podman build \
 		--tag net-tools \
 		.
@@ -22,7 +22,7 @@ run-net-tools : net-tools
 		net-tools
 
 nzbget : .build/nzbget
-.build/nzbget : contexts/nzbget/Dockerfile
+.build/nzbget : Makefile contexts/nzbget/Dockerfile
 	cd contexts/nzbget; podman build \
 		--build-arg NZBGET_VERSION=26.1 \
 		--tag nzbget \
@@ -34,7 +34,7 @@ run-nzbget : nzbget
 		nzbget
 
 plex : .build/plex
-.build/plex : contexts/plex/Dockerfile
+.build/plex : Makefile contexts/plex/Dockerfile
 	cd contexts/plex; podman build \
 		--tag plex \
 		.
@@ -45,7 +45,7 @@ run-plex : plex
 		plex
 
 prowlarr : .build/prowlarr
-.build/prowlarr : contexts/prowlarr/Dockerfile
+.build/prowlarr : Makefile contexts/prowlarr/Dockerfile
 	cd contexts/prowlarr; podman build \
 		--build-arg PROWLARR_VERSION=2.3.5.5327 \
 		--tag prowlarr \
@@ -54,7 +54,7 @@ prowlarr : .build/prowlarr
 	touch $@
 
 qbittorrent : .build/qbittorrent
-.build/qbittorrent : contexts/qbittorrent/Dockerfile
+.build/qbittorrent : Makefile contexts/qbittorrent/Dockerfile
 	cd contexts/qbittorrent; podman build \
 		--build-arg QBITTORRENT_VERSION=5.2.3 \
 		--tag qbittorrent \
@@ -66,16 +66,16 @@ run-qbittorrent : qbittorrent
 		qbittorrent
 
 radarr : .build/radarr
-.build/radarr : contexts/radarr/Dockerfile
+.build/radarr : Makefile contexts/radarr/Dockerfile
 	cd contexts/radarr; podman build \
-		--build-arg RADARR_VERSION=6.1.1.10360 \
+		--build-arg RADARR_VERSION=7.1.2.11103 \
 		--tag radarr \
 		.
 	mkdir --parents $(dir $@)
 	touch $@
 
 sonarr : .build/sonarr
-.build/sonarr : contexts/sonarr/Dockerfile
+.build/sonarr : Makefile contexts/sonarr/Dockerfile
 	cd contexts/sonarr; podman build \
 		--build-arg SONARR_VERSION=4.0.17.2952 \
 		--tag sonarr \
@@ -84,7 +84,7 @@ sonarr : .build/sonarr
 	touch $@
 
 whisparr2 : .build/whisparr2
-.build/whisparr2 : contexts/whisparr2/Dockerfile
+.build/whisparr2 : Makefile contexts/whisparr2/Dockerfile
 	cd contexts/whisparr2; podman build \
 		--build-arg WHISPARR_VERSION=2.2.0-develop.115 \
 		--tag whisparr2 \
@@ -97,7 +97,7 @@ run-whisparr2 : whisparr2
 
 
 whisparr3 : .build/whisparr3
-.build/whisparr3 : contexts/whisparr3/Dockerfile
+.build/whisparr3 : Makefile contexts/whisparr3/Dockerfile
 	cd contexts/whisparr3; podman build \
 		--build-arg WHISPARR_VERSION=3.3.7-release.979 \
 		--tag whisparr3 \
